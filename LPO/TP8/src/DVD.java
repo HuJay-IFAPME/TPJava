@@ -3,7 +3,7 @@ public class DVD extends Document{
 
 
     public DVD(int numDoc, String titre, int genre, int duree) {
-        super(numDoc, titre, genre);
+        super(titre, genre);
         this.duree = duree;
     }
 

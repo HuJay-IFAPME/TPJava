@@ -17,7 +17,7 @@ public class Grille {
     }
 
     public boolean estPlacementValide(String mot, int ligne, int col, char sens){
-        return false;
+        if
     }
 
     public void placerMot(String mot, int ligne, int col, char sens){

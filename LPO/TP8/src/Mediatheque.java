@@ -2,7 +2,7 @@ import java.util.*;
 
 public class Mediatheque {
     protected ArrayList<Client> clients;
-    protected static int tabGenre[];
+    private static int tabGenre[] = new int[10];
 
     public void ajoutClient(String nom){
         Client c = new Client(nom);
@@ -10,9 +10,16 @@ public class Mediatheque {
     }
 
     public void ajoutEmprunt(String nomClient, int numDoc){
-        Client c = new Client(nomClient);
-        clients.add(c);
-        c.ajoutEmprunt(numDoc);
+        for (int i = 0; i < clients.size(); i++) {
+            Client c = clients.get(i);
+            if (c.getNom().equals(nomClient)) {
+                c.ajoutEmprunt(numDoc);
+                break;
+            }
+        }
+//        Document d =
+//        int genre = d.getGenre();
+//        tabGenre[genre-1]++;
     }
 
     public void afficheStat(){

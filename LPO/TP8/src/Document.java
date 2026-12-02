@@ -5,9 +5,10 @@ public class Document implements iDocument {
     protected String titre;
     protected int genre;
     protected boolean disponible;
+    protected static int compteur = 1;
 
-    public Document(int numDoc, String titre, int genre) {
-        this.numDoc = numDoc;
+    public Document( String titre, int genre) {
+        this.numDoc = compteur++;
         this.titre = titre;
         this.genre = genre;
         this.disponible = true;
