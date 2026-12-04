@@ -10,6 +10,15 @@ public class Lettre {
         this.joker = joker;
     }
 
+    public Lettre(char caractere){
+        this.caractere = caractere;
+    }
+
+    public Lettre(int valeur, char caractere) {
+        this.caractere = caractere;
+        this.valeur = valeur;
+    }
+
     public char getCaractere() {
         return caractere;
     }
@@ -19,7 +28,7 @@ public class Lettre {
     }
 
     public boolean estJoker(){
-        return false;
+        return joker;
     }
 
     public char getLettreRepresentee() {
