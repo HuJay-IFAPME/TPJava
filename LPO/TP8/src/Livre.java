@@ -2,7 +2,7 @@ public class Livre extends Document{
 
     protected int nbPages;
 
-    public Livre(int numDoc, String titre, int genre, int nbPages) {
+    public Livre(String titre, int genre, int nbPages) {
         super(titre, genre);
         this.nbPages = nbPages;
     }

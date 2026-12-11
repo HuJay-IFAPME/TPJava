@@ -5,13 +5,14 @@ public class Document implements iDocument {
     protected String titre;
     protected int genre;
     protected boolean disponible;
-    protected static int compteur = 1;
+    protected static int compteur = 0;
 
     public Document( String titre, int genre) {
-        this.numDoc = compteur++;
+        this.numDoc = compteur;
         this.titre = titre;
         this.genre = genre;
         this.disponible = true;
+        compteur++;
     }
 
     public String toString() {
@@ -20,6 +21,10 @@ public class Document implements iDocument {
 
     public int getGenre() {
         return genre;
+    }
+
+    public int getNumDoc() {
+        return numDoc;
     }
 
     @Override
