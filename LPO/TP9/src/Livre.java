@@ -20,4 +20,8 @@ public class Livre {
     public Livre clone(){
         return new Livre(isbn, titre, edition);
     }
+
+    public int getIsbn() {
+        return isbn;
+    }
 }
