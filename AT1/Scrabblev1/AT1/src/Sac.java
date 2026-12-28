@@ -44,7 +44,7 @@ public class Sac {
         lettres.add(new Lettre(10, 'Z'));
 
         // 2 jokers
-        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(0, '*'));
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre('*', '*', 0, true));
     }
 
     public Lettre piocher(){

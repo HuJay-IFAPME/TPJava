@@ -4,6 +4,7 @@ import java.util.*;
 
 public class Chevalet {
     private List <Lettre> lettres;
+    private static final int CAPACITE = 7;
 
     public Chevalet(List<Lettre> lettres) {
         this.lettres = lettres;
@@ -27,22 +28,36 @@ public class Chevalet {
 
     //Ajouter une fonction de vérification des lettres présente dans Grille
     // pour appeler ici
-    public boolean contientLettres(String mot){
-        for (char c : mot.toCharArray()){
-            if (lettres.contains(new Lettre(c))){
-                return true;
+    public boolean contientLettres(String mot) {
+        List<Lettre> copie = new ArrayList<>(lettres);
+
+        for (char c : mot.toLowerCase().toCharArray()) {
+            int index = -1;
+            for (int i = 0; i < copie.size(); i++) {
+                if (!copie.get(i).estJoker() && copie.get(i).getCaractere() == c) {
+                    index = i;
+                    break;
+                }
             }
+            if (index == -1) {
+                for (int i = 0; i < copie.size(); i++) {
+                    if (copie.get(i).estJoker()) {
+                        index = i;
+                        break;
+                    }
+                }
+            }
+            if (index == -1) {
+                return false;
+            }
+            copie.remove(index);
         }
-        return false;
+        return true;
     }
 
 
     public List<Lettre> getLettres() {
         return lettres;
-    }
-
-    public void setLettres(List<Lettre> lettres) {
-        this.lettres = lettres;
     }
 
 

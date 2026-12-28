@@ -40,6 +40,19 @@ public class Grille {
         return false;
     }
 
+    // Renvoie les lettres du mot qui ne sont pas déjà sur la grille
+    public String lettresManquantes(String mot, int ligne, int col, char sens) {
+        StringBuilder manquantes = new StringBuilder();
+        for (int i = 0; i < mot.length(); i++) {
+            int l = (sens == 'H') ? ligne : ligne + i;
+            int c = (sens == 'H') ? col + i : col;
+            if (!cases[l][c].estOccupee()) {
+                manquantes.append(mot.charAt(i));
+            }
+        }
+        return manquantes.toString();
+    }
+
     public void placerMot(String mot, int ligne, int col, char sens){
 
     }
