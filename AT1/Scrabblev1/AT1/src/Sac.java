@@ -1,53 +1,50 @@
 import java.util.*;
 
 public class Sac {
-    Map<Lettre, Integer> bag = new HashMap<>();
+    private List<Lettre> lettres;
 
     public Sac() {
-        initialiser();
-    }
-
-    private void initialiser() {
+        this.lettres = new ArrayList<>();
         // 1 point
-        bag.put(new Lettre(1, 'A'), 9);
-        bag.put(new Lettre(1, 'E'), 15);
-        bag.put(new Lettre(1, 'I'), 8);
-        bag.put(new Lettre(1, 'L'), 5);
-        bag.put(new Lettre(1, 'N'), 6);
-        bag.put(new Lettre(1, 'O'), 6);
-        bag.put(new Lettre(1, 'R'), 6);
-        bag.put(new Lettre(1, 'S'), 6);
-        bag.put(new Lettre(1, 'T'), 6);
-        bag.put(new Lettre(1, 'U'), 6);
+        for (int i = 0; i < 9; i++)  lettres.add(new Lettre(1, 'A'));
+        for (int i = 0; i < 15; i++) lettres.add(new Lettre(1, 'E'));
+        for (int i = 0; i < 8; i++)  lettres.add(new Lettre(1, 'I'));
+        for (int i = 0; i < 5; i++)  lettres.add(new Lettre(1, 'L'));
+        for (int i = 0; i < 6; i++)  lettres.add(new Lettre(1, 'N'));
+        for (int i = 0; i < 6; i++)  lettres.add(new Lettre(1, 'O'));
+        for (int i = 0; i < 6; i++)  lettres.add(new Lettre(1, 'R'));
+        for (int i = 0; i < 6; i++)  lettres.add(new Lettre(1, 'S'));
+        for (int i = 0; i < 6; i++)  lettres.add(new Lettre(1, 'T'));
+        for (int i = 0; i < 6; i++)  lettres.add(new Lettre(1, 'U'));
 
         // 2 points
-        bag.put(new Lettre(2, 'D'), 3);
-        bag.put(new Lettre(2, 'G'), 2);
-        bag.put(new Lettre(2, 'M'), 3);
+        for (int i = 0; i < 3; i++)  lettres.add(new Lettre(2, 'D'));
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(2, 'G'));
+        for (int i = 0; i < 3; i++)  lettres.add(new Lettre(2, 'M'));
 
         // 3 points
-        bag.put(new Lettre(3, 'B'), 2);
-        bag.put(new Lettre(3, 'C'), 2);
-        bag.put(new Lettre(3, 'P'), 2);
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(3, 'B'));
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(3, 'C'));
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(3, 'P'));
 
         // 4 points
-        bag.put(new Lettre(4, 'F'), 2);
-        bag.put(new Lettre(4, 'H'), 2);
-        bag.put(new Lettre(4, 'V'), 2);
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(4, 'F'));
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(4, 'H'));
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(4, 'V'));
 
         // 8 points
-        bag.put(new Lettre(8, 'J'), 1);
-        bag.put(new Lettre(8, 'Q'), 1);
+        lettres.add(new Lettre(8, 'J'));
+        lettres.add(new Lettre(8, 'Q'));
 
         // 10 points
-        bag.put(new Lettre(10, 'K'), 1);
-        bag.put(new Lettre(10, 'W'), 1);
-        bag.put(new Lettre(10, 'X'), 1);
-        bag.put(new Lettre(10, 'Y'), 1);
-        bag.put(new Lettre(10, 'Z'), 1);
+        lettres.add(new Lettre(10, 'K'));
+        lettres.add(new Lettre(10, 'W'));
+        lettres.add(new Lettre(10, 'X'));
+        lettres.add(new Lettre(10, 'Y'));
+        lettres.add(new Lettre(10, 'Z'));
 
-        // Joker
-        bag.put(new Lettre(0, '*'), 2);
+        // 2 jokers
+        for (int i = 0; i < 2; i++)  lettres.add(new Lettre(0, '*'));
     }
 
     public Lettre piocher(){
@@ -55,20 +52,19 @@ public class Sac {
             return null;
         }
         Random r = new Random();
-        int aleatoire = r.nextInt(bag.size());
-        bag.remove(aleatoire);
-
+        int aleatoire = r.nextInt(lettres.size());
+        return lettres.remove(aleatoire);
     }
 
     public boolean estVide(){
-        return true;
+        return lettres.isEmpty();
     }
 
     public int nbLettresRestantes(){
-        return bag.size();
+        return lettres.size();
     }
 
     public void ajouterLettre(List <Lettre> lettres){
-
+        lettres.addAll(lettres);
     }
 }
