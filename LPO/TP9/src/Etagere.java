@@ -64,6 +64,6 @@ public class Etagere {
     }
 
     public String lireTitre(String isbn){
-        return Livre.
+        return;
     }
 }
