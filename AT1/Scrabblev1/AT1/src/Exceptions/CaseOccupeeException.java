@@ -1,6 +1,6 @@
 package Exceptions;
 
-public class CaseOccupeeException extends RuntimeException {
+public class CaseOccupeeException extends Exception {
     public CaseOccupeeException(String message) {
         super(message);
     }

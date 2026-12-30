@@ -31,7 +31,7 @@ public class Chevalet {
     public boolean contientLettres(String mot) {
         List<Lettre> copie = new ArrayList<>(lettres);
 
-        for (char c : mot.toLowerCase().toCharArray()) {
+        for (char c : mot.toUpperCase().toCharArray()) {
             int index = -1;
             for (int i = 0; i < copie.size(); i++) {
                 if (!copie.get(i).estJoker() && copie.get(i).getCaractere() == c) {

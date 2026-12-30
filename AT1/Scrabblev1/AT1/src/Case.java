@@ -29,7 +29,7 @@ public class Case {
     }
 
     public void retirerLettre(){
-
+        lettre = null;
     }
 
     @Override

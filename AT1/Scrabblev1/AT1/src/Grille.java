@@ -1,3 +1,5 @@
+import Exceptions.CaseOccupeeException;
+
 import java.util.*;
 
 public class Grille {
@@ -139,11 +141,22 @@ public class Grille {
     public void placerMot(String mot, int ligne, int col, char sens, List<Lettre> aPlacer) {
         int index = 0;
         for (int i = 0; i < mot.length(); i++) {
-            int l = (sens == 'H') ? ligne : ligne + i;
-            int c = (sens == 'H') ? col + i : col;
+            int l;
+            int c;
+            if(sens == 'H'){
+                l = ligne;
+                c = col + i;
+            }else{
+                l = ligne + i;
+                c = col;
+            }
 
-            if (!cases[l][c].estOccupee()) {
-                cases[l][c].placerLettre(aPlacer.get(index));
+            if(!cases[l][c].estOccupee()){
+                try {
+                    cases[l][c].placerLettre(aPlacer.get(index));
+                }catch (CaseOccupeeException e){
+                    System.out.println("Erreur : "+e.getMessage());
+                }
                 index++;
             }
         }
