@@ -33,7 +33,7 @@ public class Grille {
         }
     }
 
-    public boolean estPlacementValide(String mot, int ligne, int col, char sens) {
+    public boolean estPlacementValide(String mot, int ligne, int col, String sens) {
         mot = mot.toUpperCase();
         int longueur = mot.length();
 
@@ -41,16 +41,16 @@ public class Grille {
         if(longueur < 2){
             return false;
         }
-        if(sens != 'H' && sens != 'V'){
+        if(!sens.equals("horizontal") && !sens.equals("vertical")){
             return false;
         }
         if(ligne < 0 || col < 0 || ligne > 14 || col > 14){
             return false;
         }
-        if(sens == 'H' && col + longueur > 15){
+        if(sens.equals("horizontal") && col + longueur > 15){
             return false;
         }
-        if(sens == 'V' && ligne + longueur > 15){
+        if(sens.equals("vertical") && ligne + longueur > 15){
             return false;
         }
 
@@ -65,14 +65,14 @@ public class Grille {
         }
 
         // Verif des cases
-        boolean passeParCentre = false;
-        boolean toucheLePlateau = false;
-        boolean auMoinsUneNouvelle = false;
+        boolean Centre = false;
+        boolean motRelie = false;
+        boolean lettreNouvelle = false;
 
         for (int i = 0; i < longueur; i++) {
             int l;
             int c;
-            if(sens == 'H'){
+            if(sens.equals("horizontal")){
                 l = ligne;
                 c = col + i;
             }else{
@@ -81,7 +81,7 @@ public class Grille {
             }
 
             if(l == 7 && c == 7){
-                passeParCentre = true;
+                Centre = true;
             }
 
             if (cases[l][c].estOccupee()) {
@@ -98,39 +98,46 @@ public class Grille {
                 if(effective != mot.charAt(i)){
                     return false;
                 }
-                toucheLePlateau = true;
+                motRelie = true;
             }else{
-                auMoinsUneNouvelle = true;
+                lettreNouvelle = true;
 
                 // juxtaposition de deux lettres > haut, bas, gauche, droite
                 if(l > 0  && cases[l - 1][c].estOccupee()){
-                    toucheLePlateau = true;
+                    motRelie = true;
                 }
                 if(l < 14 && cases[l + 1][c].estOccupee()){
-                    toucheLePlateau = true;
+                    motRelie = true;
                 }
                 if(c > 0  && cases[l][c - 1].estOccupee()){
-                    toucheLePlateau = true;
+                    motRelie = true;
                 }
                 if(c < 14 && cases[l][c + 1].estOccupee()){
-                    toucheLePlateau = true;
+                    motRelie = true;
                 }
             }
         }
 
         // Verif finale : 1er coup centré, sinon connexion au reste du jeu
         if (grilleVide) {
-            return passeParCentre;
+            return Centre;
         }
-        return toucheLePlateau && auMoinsUneNouvelle;
+        return motRelie && lettreNouvelle;
     }
 
     // Renvoie les lettres du mot qui ne sont pas déjà sur la grille
-    public String lettresManquantes(String mot, int ligne, int col, char sens) {
+    public String lettresManquantes(String mot, int ligne, int col, String sens) {
         StringBuilder manquantes = new StringBuilder();
         for (int i = 0; i < mot.length(); i++) {
-            int l = (sens == 'H') ? ligne : ligne + i;
-            int c = (sens == 'H') ? col + i : col;
+            int l;
+            int c;
+            if (sens.equals("horizontal")){
+                l = ligne;
+                c = col + i;
+            }else {
+                l = ligne + i;
+                c = col;
+            }
             if (!cases[l][c].estOccupee()) {
                 manquantes.append(mot.charAt(i));
             }
@@ -138,12 +145,12 @@ public class Grille {
         return manquantes.toString();
     }
 
-    public void placerMot(String mot, int ligne, int col, char sens, List<Lettre> aPlacer) {
+    public void placerMot(String mot, int ligne, int col, String sens, List<Lettre> aPlacer) {
         int index = 0;
         for (int i = 0; i < mot.length(); i++) {
             int l;
             int c;
-            if(sens == 'H'){
+            if(sens.equals("horizontal")){
                 l = ligne;
                 c = col + i;
             }else{
